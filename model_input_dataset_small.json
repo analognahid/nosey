@@ -1,0 +1,36 @@
+[
+  {
+    "query": "Infer ONLY return type + parameter types.\nOutput EXACTLY:\nRET=<type>\nPARAMS=<t1>,<t2>,...,<tN> or PARAMS=void\n\nENDBR64\nMOVZX R8D,byte ptr [RDI]\nMOVZX ECX,byte ptr [RDI + 0x4]\nXOR EAX,EAX\nMOV R10D,ESI\nCMP SIL,R8B\nSETZ AL\nCMP SIL,CL\nJZ 0x00002da0\nXOR R9D,R9D\nCMP SIL,byte ptr [RDI + 0x8]\nJZ 0x00002d70\nMOV EAX,R9D\nRET\nLEA RSI,[RDI + 0x6]\nADD EAX,0x1\nCMP EAX,0x2\nJNZ 0x00002db8\nCMP R8B,0x20\nJZ 0x00002dbd\nCMP CL,0x20\nJZ 0x00002dc1\nXOR R9D,R9D\nMOV RDI,RSI\nCMP R10B,0x20\nJNZ 0x00002d65\nCDQE\nMOV R9D,0x1\nMOV byte ptr [RDI + RAX*0x1],DL\nJMP 0x00002d65\nMOVZX R10D,byte ptr [RDI + 0x8]\nADD EAX,0x1\nLEA RSI,[RDI + 0x6]\nCMP R10B,CL\nJNZ 0x00002d77\nJMP 0x00002d74\nXOR R9D,R9D\nJMP 0x00002d65\nXOR EAX,EAX\nJMP 0x00002d93\nADD RDI,0x3\nMOV EAX,0x1\nJMP 0x00002d93",
+    "signature": {
+      "string": "int __stdcall lookup_main_diag(char[3] * BF, char symb, char second_symb)",
+      "paramTypes": [
+        "*struct",
+        "char",
+        "char"
+      ],
+      "returnType": "int"
+    }
+  },
+  {
+    "query": "Infer ONLY return type + parameter types.\nOutput EXACTLY:\nRET=<type>\nPARAMS=<t1>,<t2>,...,<tN> or PARAMS=void\n\nMOV R9,RDI\nLEA R10,[RDX + 0x3f]\nMOV RDI,RSI\nMOV RCX,RSI\nSHR R10,0x6\nSHR RDI,0x6\nMOV RAX,RDX\nCMP RDI,R10\nJNC 0x00001932\nMOV R8D,0x1\nSHL R8,CL\nMOV RCX,R8\nNEG RCX\nAND RCX,qword ptr [R9 + RDI*0x8]\nJNZ 0x000018e2\nADD RDI,0x1\nCMP RDI,R10\nJC 0x000018d9\nRET\nADD RDI,0x1\nCMP R10,RDI\nJZ 0x00001932\nMOV RCX,qword ptr [R9 + RDI*0x8]\nTEST RCX,RCX\nJZ 0x000018d0\nMOV RAX,RCX\nSHL RDI,0x6\nNEG RAX\nAND RAX,RCX\nXOR ECX,ECX\nMOV RSI,RAX\nSHR RSI,0x20\nJZ 0x00001903\nSHR RAX,0x20\nMOV ECX,0x20\nCMP RAX,0xffff\nJBE 0x00001912\nSHR RAX,0x10\nADD ECX,0x10\nMOVZX EDX,AL\nSHR RAX,0x8\nSUB RDX,-0x80\nSUB RDX,RAX\nLEA RAX,[0x2260]\nMOVZX EAX,byte ptr [RAX + RDX*0x1]\nADD EAX,ECX\nMOV EAX,EAX\nADD RAX,RDI\nRET",
+    "signature": {
+      "string": "ulong __stdcall vector_find_next(ulong * vector, ulong bit, ulong size)",
+      "paramTypes": [
+        "*ulong",
+        "ulong",
+        "ulong"
+      ],
+      "returnType": "ulong"
+    }
+  },
+  {
+    "query": "Infer ONLY return type + parameter types.\nOutput EXACTLY:\nRET=<type>\nPARAMS=<t1>,<t2>,...,<tN> or PARAMS=void\n\nENDBR64\nMOV RDX,RDI\nMOV RAX,RSI\nMOV R8D,EDI\nSAR RDX,0x20\nSAR RAX,0x20\nMOV R9D,EDX\nTEST ESI,ESI\nJS 0x00001898\nTEST EAX,EAX\nJS 0x000018c0\nMOV ECX,EAX\nOR ECX,ESI\nJNZ 0x000018d8\nLEA RDI,[0x2004]\nJMP 0x00001060\nLEA R10D,[RSI + RDI*0x1]\nTEST EAX,EAX\nJNS 0x000018d0\nLEA ECX,[RAX + RDX*0x1]\nMOV EDX,R10D\nLEA RSI,[0x200c]\nMOV EDI,0x2\nXOR EAX,EAX\nJMP 0x00001070\nMOV R10D,EDI\nLEA R8D,[RSI + RDI*0x1]\nJMP 0x000018a0\nMOV ECX,EDX\nLEA R9D,[RAX + RDX*0x1]\nJMP 0x000018a3\nMOV R10D,EDI\nLEA R8D,[RSI + RDI*0x1]\nLEA R9D,[RAX + RDX*0x1]\nMOV ECX,EDX\nJMP 0x000018a3",
+    "signature": {
+      "string": "void __stdcall printRectangle(rectangle r)",
+      "paramTypes": [
+        "None"
+      ],
+      "returnType": "void"
+    }
+  }
+]

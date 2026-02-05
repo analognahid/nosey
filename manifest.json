@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT Big Data Automator",
+  "version": "1.4",
+  "permissions": ["tabs", "scripting", "activeTab", "storage", "downloads", "alarms"],
+  "host_permissions": ["https://chatgpt.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
